@@ -1,0 +1,72 @@
+package keepDistance_Lv2;
+
+import java.util.Arrays;
+
+public class keepDistance {
+
+	public static void main(String[] args) {
+		String[][] input = {{"POOOP", "OXXOX", "OPXPX", "OOXOX", "POXXP"},
+							{"POOPX", "OXPXP", "PXXXO", "OXXXO", "OOOPP"},
+							{"PXOPX", "OXOXP", "OXPOX", "OXXOP", "PXPOX"},
+							{"OOOXX", "XOOOX", "OOOXX", "OXOOX", "OOOOO"},
+							{"PXPXP", "XPXPX", "PXPXP", "XPXPX", "PXPXP"}};
+		int[] dx = {-1, 0, 1, 0};
+		int[] dy = {0, -1, 0, 1};
+		int[] result = new int[input.length];
+		Arrays.fill(result, 1);
+
+		for (int i = 0; i < input.length; i++) {
+			for (int j = 0; j < input[i].length; j++) {
+				for (int k = 0; k < input[i][j].length(); k++) {
+					if (input[j][j].charAt(k) == 'P') {
+						// k = x, j = y
+						if (k - 1 < 0) {
+							if (input[i][j].charAt(k + 1) == 'P') result[i] = 0;
+							if (j - 1 < 0) {
+								if (input[i][j + 1].charAt(k) == 'P') result[i] = 0;
+							} else if (j + 1 > input.length - 1) {
+								if (input[i][j - 1].charAt(k) == 'P') result[i] = 0;
+							} else {
+								if (input[i][j + 1].charAt(k) == 'P' || input[i][j - 1].charAt(k) == 'P') result[i] = 0;
+							}
+						} else if (k + 1 > input[i][j].length() - 1) {
+							if (input[i][j].charAt(k - 1) == 'P') result[i] = 0;
+							if (j - 1 < 0) {
+								if (input[i][j + 1].charAt(k) == 'P') result[i] = 0;
+							} else if (j + dy[3] > input[i].length - 1) {
+								if (input[i][j - 1].charAt(k) == 'P') result[i] = 0;
+							} else {
+								if (input[i][j + 1].charAt(k) == 'P' || input[i][j - 1].charAt(k) == 'P') result[i] = 0;
+							}
+						} else if (j - 1 < 0) {
+							if (input[i][j + 1].charAt(k) == 'P' 
+									|| input[i][j].charAt(k - 1) == 'P' 
+									|| input[i][j].charAt(k + 1) == 'P') {
+								result[i] = 0;
+							}
+						} else if (j + 1 > input[i].length - 1) {
+							if (input[i][j - 1].charAt(k) == 'P' 
+									|| input[i][j].charAt(k - 1) == 'P' 
+									|| input[i][j].charAt(k + 1) == 'P') {
+								result[i] = 0;
+							}
+						} else {
+							if (input[i][j].charAt(k - 1) == 'P'
+									|| input[i][j].charAt(k + 1) == 'P'
+									|| input[i][j - 1].charAt(k) == 'P'
+									|| input[i][j + 1].charAt(k) == 'P') {
+								result[i] = 0;
+							}
+						}
+					}
+				}
+			}
+		}
+		
+		System.out.print('[');
+		for (int i: result) {
+			System.out.printf("%d, ", i);
+		}
+		System.out.print(']');
+	}
+}

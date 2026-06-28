@@ -1,0 +1,5 @@
+package makeStar;
+
+private static class Point {
+
+}

@@ -1,0 +1,43 @@
+package keepDistance_Lv2;
+
+import java.util.Arrays;
+
+public class keepDistance {
+	
+	private boolean isDistanced(char[][] room) {
+		for (int y = 0; y < room.length; y++) {
+			for (int x = 0; x < room[y].length; x++) {
+				if (room[y][x] != 'P') continue;
+				
+				// 거리두기 검
+			}
+		}
+		return true;
+	}
+
+	public static void main(String[] args) {
+		String[][] places = {{"POOOP", "OXXOX", "OPXPX", "OOXOX", "POXXP"},
+							{"POOPX", "OXPXP", "PXXXO", "OXXXO", "OOOPP"},
+							{"PXOPX", "OXOXP", "OXPOX", "OXXOP", "PXPOX"},
+							{"OOOXX", "XOOOX", "OOOXX", "OXOOX", "OOOOO"},
+							{"PXPXP", "XPXPX", "PXPXP", "XPXPX", "PXPXP"}};
+		int[] dx = {-1, 0, 1, 0};
+		int[] dy = {0, -1, 0, 1};
+		int[] answer = new int[places.length];
+		Arrays.fill(answer, 1);
+
+		for (int i = 0; i < answer.length; i++) {
+			String[] place = places[i];
+			char[][] room = new char[place.length][];
+			for (int j = 0; j < room.length; j++) {
+				room[j] = place[j].toCharArray();
+			}
+		}
+		
+		System.out.print('[');
+		for (int i: answer) {
+			System.out.printf("%d, ", i);
+		}
+		System.out.print(']');
+	}
+}

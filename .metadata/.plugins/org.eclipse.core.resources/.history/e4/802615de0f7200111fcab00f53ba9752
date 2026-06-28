@@ -1,0 +1,44 @@
+package triangleSnail;
+
+public class triangleSnail {
+
+	public static void main(String[] args) {
+		int n = 4;
+		int[][] triangle = new int[n][n];
+		int x, y;
+		int v = 1;
+		
+		while(true) {
+			while(true) {
+				triangle[y][x] = v++;
+				if (y >= n || triangle[y + 1][x] != 0) break;
+				y++;
+			}
+			if (x + 1 >= n || triangle[y][x + 1] != 0) break;
+			x += 1;
+			
+			while(true) {
+				triangle[y][x] = v++;
+				if (x >= n || triangle[y][x + 1] != 0) break;
+				x++;
+			}
+			if (triangle[y - 1][x - 1] != 0) break;
+			x--;
+			y--;
+		}
+
+			
+		int[] arr = new int[max];
+		int idx = 0;
+		for (int i = 0; i < n; i++) {
+			for (int j = 0; j <= i; j++) {
+				arr[idx++] = triangle[i][j];
+			}
+		}
+		
+		for (int i = 0; i < arr.length; i++) {
+			System.out.print(arr[i] + ", ");
+		}
+	}
+
+}

@@ -1,0 +1,25 @@
+package triangleSnail;
+
+public class triangleSnail {
+
+	public static void main(String[] args) {
+		int n = 4;
+		int[][] triangle = new int[n][n];
+		int count = 0;
+		int start = 1;
+		int max = (n + 1) * (n / 2);
+		
+		while (start <= max) {
+			for (int i = count; i < n; i++) {
+				triangle[i][count] = start++;
+			}
+			count++;
+			for (int i = count; i < n; i++) {
+				triangle[n - 1 - ][i] = start++;
+				count++;
+			}
+		}
+			
+	}
+
+}

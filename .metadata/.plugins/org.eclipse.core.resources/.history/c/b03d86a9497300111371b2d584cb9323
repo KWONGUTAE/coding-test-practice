@@ -1,0 +1,13 @@
+package matrixMul_Lv2;
+
+public class MatrixMul {
+
+	public static void main(String[] args) {
+		int[][] arr1 = {{1, 4}, {3, 2}, {4, 1}};
+		int[][] arr2 = {{3, 3}, {3, 3}};
+		int[][] result = new int[arr1[0].length][]
+		
+		
+	}
+
+}
