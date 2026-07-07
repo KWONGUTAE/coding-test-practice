@@ -1,9 +1,0 @@
-package makeStar;
-
-public class Point {
-	public final long x, y;
-	private Point(long x, long y) {
-		this.x = x;
-		this.y = y;
-	}
-}
