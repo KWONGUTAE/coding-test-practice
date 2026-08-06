@@ -4,5 +4,5 @@
 /**
  * 
  */
-module ch7_stringDesc_lv1 {
+module ch7_stringAsc_lv1 {
 }
