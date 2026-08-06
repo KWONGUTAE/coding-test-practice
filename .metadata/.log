@@ -884,3 +884,16 @@ Java Model Exception: Error in Java Model (code 969): StringDesc [in StringDesc.
 	at org.eclipse.jface.operation.ModalContext$ModalContextThread.run(ModalContext.java:123)
 !SUBENTRY 1 org.eclipse.jdt.core 4 969 2026-08-06 10:31:31.687
 !MESSAGE StringDesc [in StringDesc.java [in ch7_stringAsc_lv1 [in src [in ch7_stringAsc_lv1]]]] does not exist
+!SESSION 2026-08-06 13:47:09.703 -----------------------------------------------
+eclipse.buildId=4.38.0.20251204-0849
+java.version=21.0.2
+java.vendor=Oracle Corporation
+BootLoader constants: OS=macosx, ARCH=aarch64, WS=cocoa, NL=ko_KR
+Framework arguments:  -product org.eclipse.epp.package.java.product -keyring /Users/kwongutae/.eclipse_keyring
+Command-line arguments:  -os macosx -ws cocoa -arch aarch64 -product org.eclipse.epp.package.java.product -keyring /Users/kwongutae/.eclipse_keyring
+
+!ENTRY ch.qos.logback.classic 1 0 2026-08-06 13:47:10.602
+!MESSAGE Activated before the state location was initialized. Retry after the state location is initialized.
+
+!ENTRY ch.qos.logback.classic 1 0 2026-08-06 13:47:13.427
+!MESSAGE Logback config file: /Users/kwongutae/codingTestPractice/.metadata/.plugins/org.eclipse.m2e.logback/logback.2.7.101.20251017-1242.xml
