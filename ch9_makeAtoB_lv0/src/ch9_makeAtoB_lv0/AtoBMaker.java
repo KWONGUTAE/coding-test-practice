@@ -4,35 +4,23 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class AtoBMaker {
-	private int getResult(String before, String after) {
+	private Map<Character, Integer> toMap(String word) {
 		Map<Character, Integer> map = new HashMap<>();
 	
-		for (char c : before.toCharArray()) {
-			if (map.containsKey(c)) {
-				map.put(c, map.get(c) + 1);
-			} else {
-				map.put(c, 1);
-			}
-		}
-		
-		for (char c : after.toCharArray()) {
-			if (map.containsKey(c)) {
-				if (map.get(c) - 1 <= 0) {
-					map.remove(c);
-				} else {
-					map.put(c, map.get(c) - 1);
-				}
-			} else {
-				return 0;
-			}
-		}
-		
-		return 1;
+		for (char c : word.toCharArray()) {
+			map.putIfAbsent(c, 0);
+			map.put(c, map.get(c) + 1);
+		}		
+		return map;
+	}
+	
+	private int solution(String before, String after) {
+		return toMap(before).equals(toMap(after)) ? 1 : 0;
 	}
 
 	public static void main(String[] args) {
 		AtoBMaker maker = new AtoBMaker();
-		System.out.println(maker.getResult("allpe", "apple"));
+		System.out.println(maker.solution("allpe", "apple"));
 	}
 
 }
