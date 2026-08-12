@@ -1163,3 +1163,16 @@ Command-line arguments:  -os macosx -ws cocoa -arch aarch64 -product org.eclipse
 
 !ENTRY ch.qos.logback.classic 1 0 2026-08-11 11:59:09.342
 !MESSAGE Logback config file: /Users/kwongutae/codingTestPractice/.metadata/.plugins/org.eclipse.m2e.logback/logback.2.7.101.20251017-1242.xml
+!SESSION 2026-08-12 18:00:15.024 -----------------------------------------------
+eclipse.buildId=4.38.0.20251204-0849
+java.version=21.0.2
+java.vendor=Oracle Corporation
+BootLoader constants: OS=macosx, ARCH=aarch64, WS=cocoa, NL=ko_KR
+Framework arguments:  -product org.eclipse.epp.package.java.product -keyring /Users/kwongutae/.eclipse_keyring
+Command-line arguments:  -os macosx -ws cocoa -arch aarch64 -product org.eclipse.epp.package.java.product -keyring /Users/kwongutae/.eclipse_keyring
+
+!ENTRY ch.qos.logback.classic 1 0 2026-08-12 18:00:16.022
+!MESSAGE Activated before the state location was initialized. Retry after the state location is initialized.
+
+!ENTRY ch.qos.logback.classic 1 0 2026-08-12 18:00:20.229
+!MESSAGE Logback config file: /Users/kwongutae/codingTestPractice/.metadata/.plugins/org.eclipse.m2e.logback/logback.2.7.101.20251017-1242.xml
