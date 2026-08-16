@@ -16,30 +16,14 @@ public class ParenthesesRotation {
 				char c = str.charAt(j % str.length());
 				
 				switch (c) {
-					case '(', '[', '{' -> {
-						stack.push(c); 
-						break;
-					}
-					case ')' -> {
-						if (stack.isEmpty() || (stack.pop() != '(')) {
-							flag = false; 
-							continue;
-						}
-						break;
-					}
-					case ']' -> {
-						if (stack.isEmpty() || (stack.pop() != '[')) {
+					case '(' -> stack.push(')'); 
+					case '[' -> stack.push(']'); 				
+					case '{' -> stack.push('}'); 
+					case ')', ']', '}' -> {
+						if (stack.isEmpty() || (stack.pop() != c)) {
 							flag = false;
 							continue;
 						}
-						break;
-					}
-					case '}' -> {
-						if (stack.isEmpty() || (stack.pop() != '{')) {
-							flag = false;
-							continue;
-						}
-						break;
 					}
 				}
 			}
@@ -51,7 +35,7 @@ public class ParenthesesRotation {
 
 	public static void main(String[] args) {
 		ParenthesesRotation pr = new ParenthesesRotation();
-		String str = "}}}";
+		String str = "[](){}";
 		int result = pr.solution(str);
 		System.out.println(result);
 	}
