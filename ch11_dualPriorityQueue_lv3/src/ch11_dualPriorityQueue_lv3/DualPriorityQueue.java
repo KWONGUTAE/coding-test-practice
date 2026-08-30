@@ -51,14 +51,83 @@ public class DualPriorityQueue {
 		
 		return new long[] {pqMax.peek(), pqMin.peek()};
 	}
+	
+	public static class Solution {
+		private int size = 0;
+		private final PriorityQueue<Integer> pqMax = new PriorityQueue<>(Collections.reverseOrder());
+		private final PriorityQueue<Integer> pqMin = new PriorityQueue<>();
+		
+		private void add(int value) {
+			pqMax.add(value);
+			pqMin.add(value);
+			size++;
+		}
+
+		private void removeMax() {
+			if (size == 0) return;
+			pqMax.poll();
+			
+			if (--size == 0) {
+				pqMax.clear();
+				pqMin.clear();
+			}
+		}
+		
+		private void removeMin() {
+			if (size == 0) return;
+			pqMin.poll();
+			
+			if (--size == 0) {
+				pqMax.clear();
+				pqMin.clear();
+			}
+		}
+		
+		private int getMax() {
+			if (pqMax.isEmpty()) return 0;
+			return pqMax.peek();
+		}
+		
+		private int getMin() {
+			if (pqMin.isEmpty()) return 0;
+			return pqMin.peek();
+		}
+		
+		private int[] solution(Solution s, String[] operations) {
+			for (String operation : operations) {
+				String[] tokens = operation.split(" ");
+				String commander = tokens[0];
+				String number = tokens[1];
+				switch (commander) {
+					case "I":
+						s.add(Integer.parseInt(number));
+						break;
+					case "D":
+						if (number.equals("1")) {
+							s.removeMax();
+						} else if (number.equals("-1")) {
+							s.removeMin();
+						}
+						break;
+				}
+			}
+			
+			return new int[] {getMax(), getMin()};
+		}
+	}
 
 	public static void main(String[] args) {
 		DualPriorityQueue dpq = new DualPriorityQueue();
 		String[] operations = new String[] {"I 16", "I -5643", "D -1", "D 1", "D 1", "I 123", "D -1"}; 
 		String[] operations2 = new String[] {"I -45", "I 653", "D 1", "I -642", "I 45", "I 97", "D 1", "D -1", "I 333"}; 
-
-		long[] result = dpq.solution(operations2);
-		for (long r : result) {
+		
+		Solution s = new Solution();
+		int[] result1 = s.solution(s, operations2);
+		long[] result2 = dpq.solution(operations2);
+		for (long r : result1) {
+			System.out.printf("%d ", r);
+		}
+		for (long r : result2) {
 			System.out.printf("%d ", r);
 		}
 	}
