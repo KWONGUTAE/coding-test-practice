@@ -9,4 +9,5 @@
     <fullyQualifiedTypeName name="java.util.Comparator"/>
     <fullyQualifiedTypeName name="java.lang.String"/>
     <fullyQualifiedTypeName name="java.util.stream.IntStream"/>
+    <fullyQualifiedTypeName name="ch12_gameMapMinDistance_lv3.GameMapMinDistance.Direction"/>
 </qualifiedTypeNameHistroy>
