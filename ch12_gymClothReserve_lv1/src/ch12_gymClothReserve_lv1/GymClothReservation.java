@@ -36,7 +36,7 @@ public class GymClothReservation {
 				get++;
 			}
 		}
-		
+		       
 		return n - lost.length + owns.size() + get;
 	}
 
