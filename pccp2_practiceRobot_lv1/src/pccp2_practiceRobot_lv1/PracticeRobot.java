@@ -8,6 +8,8 @@ public class PracticeRobot {
 	private static final char LEFT = 'L';
 	private static final char GO = 'G';
 	private static final char BACK = 'B';
+	private static final int X = 0;
+	private static final int Y = 1;
 	
 	private int[] solution(String command) {
 		int curr = 0;
